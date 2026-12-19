@@ -1,0 +1,79 @@
+MATHAN AI — WEBSITE + WINDOWS DESKTOP
+====================================
+
+இந்த project-ல் உள்ளவை:
+* ஒரே dashboard / ஒரே login
+* Email + Password signup/login
+* Google login (Google OAuth configuration செய்த பிறகு)
+* AI Chat, Coding, Design help, Video script, Documents, Textile QC text assistance, Translation
+* Image generation UI (OpenAI image API key சேர்த்தால்)
+* Responsive website + Electron desktop shell
+* AI key browser-ல் தெரியாமல் server-ல் வைத்திருக்கும் அமைப்பு
+
+முக்கிய உண்மை:
+- Chat மற்றும் text-based AI modules வேலை செய்ய Supabase + AI provider key அவசியம்.
+- Photo/Image generation-க்கு தனியாக OpenAI API key மற்றும் billing தேவை.
+- இந்த starter-ல் Photo & Image prompt generation உள்ளது; uploaded photo-வின் advanced editing, video rendering, image-based defect detection ஆகியவை அடுத்த integration கட்டத்தில் சேர்க்கப்பட வேண்டும். இவை இப்போது முழுமையாக முடிந்ததாகக் கருத வேண்டாம்.
+- Free/low-cost provider-களின் quota மற்றும் model availability மாறலாம். API usage-க்கு செலவு வரலாம்.
+
+STEP 1 — Node.js install
+1. https://nodejs.org திறக்கவும்.
+2. LTS version download செய்து install செய்யவும்.
+3. Windows-ல் Command Prompt மூடி மீண்டும் திறக்கவும்.
+4. node -v மற்றும் npm -v என்று type செய்து version வருகிறதா பார்க்கவும்.
+
+STEP 2 — Project-ஐ தயார் செய்யவும்
+1. ZIP-ஐ Extract All செய்யவும்.
+2. Extract ஆன Mathan_AI_Complete folder திறக்கவும்.
+3. அந்த folder address bar-ல் cmd என்று type செய்து Enter அழுத்தவும்.
+4. .env.example file-ஐ copy செய்து .env என்று பெயர் மாற்றவும்.
+   (File extensions தெரியவில்லை என்றால் File Explorer > View > Show > File name extensions enable செய்யவும்.)
+
+STEP 3 — Supabase login setup
+உங்களுடைய முன்பே உருவாக்கிய Supabase project URL ஏற்கனவே .env.example-ல் உள்ளது.
+1. https://supabase.com/dashboard திறக்கவும்.
+2. உங்கள் project: ouxdfigcnkfrmxqysgxr
+3. Project Settings > API Keys சென்று Publishable key (அல்லது anon public key) copy செய்யவும்.
+4. .env file-ல் VITE_SUPABASE_ANON_KEY= என்ற இடத்தில் paste செய்யவும்.
+5. Supabase > Authentication > URL Configuration:
+   Site URL: http://localhost:5173
+   Redirect URLs-ல் சேர்க்கவும்:
+   http://localhost:5173/**
+   http://127.0.0.1:5173/**
+
+STEP 4 — Google login enable
+1. Supabase > Authentication > Providers > Google enable செய்யவும்.
+2. Google Cloud Console-ல் OAuth Client ID மற்றும் Client Secret உருவாக்கவும்.
+3. Supabase காட்டும் Callback URL-ஐ Google OAuth Authorized redirect URI-ல் paste செய்யவும்.
+4. Client ID/Secret-ஐ Supabase Google provider settings-ல் சேமிக்கவும்.
+5. Local website URL-களை Supabase redirect allow-list-ல் சேர்த்திருக்க வேண்டும்.
+
+STEP 5 — AI connect
+1. OpenRouter போன்ற OpenAI-compatible provider-ல் account உருவாக்கி API key பெறலாம்: https://openrouter.ai/keys
+2. .env file-ல் AI_API_KEY= இடத்தில் key paste செய்யவும்.
+3. AI_MODEL-ஐ உங்கள் provider account-ல் கிடைக்கும் model ID-க்கு அமைக்கவும்.
+4. Image generation வேண்டுமெனில் OpenAI API key-ஐ OPENAI_API_KEY= இடத்தில் சேர்க்கவும். இது தனி paid API ஆக இருக்கலாம்.
+5. API keys-ஐ யாரிடமும் பகிர வேண்டாம். .env file-ஐ GitHub-ல் upload செய்ய வேண்டாம்.
+
+STEP 6 — Start website
+Command Prompt-ல் project folder-இல்:
+  npm install
+  npm run dev
+Browser-ல் திறக்கவும்:
+  http://localhost:5173
+
+STEP 7 — Start desktop window
+மற்றொரு Command Prompt திறந்து அதே project folder-க்கு சென்று:
+  npm run desktop
+Electron desktop window திறக்கும். இது local development mode.
+
+Windows installer build:
+  npm run desktop:build
+இந்த build Windows installer உருவாக்கும். Installer-ஐ மற்ற கணினியில் பயன்படுத்த, முதலில் website/backend-ஐ HTTPS hosting-ல் deploy செய்ய வேண்டும். பிறகு desktop-config.json-ல் url மதிப்பை உங்கள் HTTPS website URL-ஆக மாற்றி மீண்டும் installer build செய்யவும். அதே production domain-ஐ Supabase redirect allow-list-ல் சேர்க்கவும். Local testing-க்கு மட்டும் localhost URL போதும்.
+
+Troubleshooting:
+- 'node is not recognized': Node.js install செய்து Command Prompt restart செய்யவும்.
+- Login error: .env URL/key சரியா, Supabase Email provider enabled-ஆ, email confirmation settings சரியா பார்க்கவும்.
+- Google login error: Google provider credentials + Supabase callback URL + redirect URL சரிபார்க்கவும்.
+- AI key error: AI_API_KEY சரியாக உள்ளதா, provider balance/quota இருக்கிறதா பார்க்கவும்.
+- Port busy: 5173 அல்லது 8787 ஏற்கனவே பயன்பாட்டில் இருந்தால் அந்த process-ஐ நிறுத்தவும்.

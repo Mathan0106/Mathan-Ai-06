@@ -1,0 +1,11 @@
+# Existing Supabase project URL (public URL is safe to include)
+VITE_SUPABASE_URL=https://ouxdfigcnkfrmxqysgxr.supabase.co
+VITE_SUPABASE_ANON_KEY=PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE
+
+# OpenAI-compatible AI provider. OpenRouter is one low-cost option; create your own key.
+AI_BASE_URL=https://openrouter.ai/api/v1
+AI_API_KEY=PASTE_YOUR_AI_PROVIDER_KEY_HERE
+AI_MODEL=openai/gpt-4o-mini
+# Optional image generation (OpenAI Images API)
+OPENAI_API_KEY=
+PORT=8787
